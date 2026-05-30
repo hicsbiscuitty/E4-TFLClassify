@@ -1,44 +1,24 @@
-# Recogonize Flowers with TensorFLow Lite Model Maker and Android Studio ML Model Binding
+# 基于 TensorFlow Lite 和 CameraX 的实时花卉识别应用
 
-This folder contains the code for the TensorFlow Lite codelab:
+根据教程最终实现了，Android应用通过摄像头实时捕捉画面，并能够识别出 **雏菊 (Daisy)**、**蒲公英 (Dandelion)**、**玫瑰 (Roses)**、**向日葵 (Sunflowers)** 和 **郁金香 (Tulips)**。
+**结果截图**：<img width="1080" height="2400" alt="Screenshot_20260527_122134" src="https://github.com/user-attachments/assets/fcd643e4-8167-43d8-a3d8-b50c876ab914" />
+             <img width="1080" height="2400" alt="Screenshot_20260529_145759" src="https://github.com/user-attachments/assets/c2d9fa7b-24a9-4b0a-95c4-033738ac5be4" />
+             <img width="1080" height="2400" alt="Screenshot_20260529_145905" src="https://github.com/user-attachments/assets/394bbd37-96db-4f4e-b8ea-7bd69edb9fd2" />
 
-* [Recognize Flowers with TensorFlow on Android (Beta)](https://goo.gle/3dbCSbt)
+## 核心功能
 
-## Introduction
+- **1**：利用 AndroidX CameraX 库实现每秒多帧的实时分析。
+- **2**：自动检测设备硬件环境，支持通过 GPU 加速 TFLite 模型运行，降低延迟。
+- **3**：采用 `ImageAnalysis.Analyzer` 异步分析，预览画面与 AI 推理互不干扰。
+- **4**：通过 RecyclerView 实时刷新识别类别及置信度百分比。
 
-This beta codelab introduces the latest tooling using TensorFlow Lite Model Maker and Android Studio 4.1 Beta 1 or above. In addition, it will require access to a physical Android device to test. If you prefer to use the stable version of this codelab, follow this codelab instead.
+## 技术架构
 
-In these codelabs, you will learn:
+### 1. 机器学习 (TensorFlow Lite)
+- **模型封装**：使用 TFLite Model Maker 训练的 `.tflite` 模型，通过 ML Model Binding 自动生成封装类。
+- **数据管线**：实现从 `ImageProxy` -> `Bitmap` -> `TensorImage` 的高效转换。
 
-*   How to train your own custom image classifier using [TensorFlow Lite Model Maker](https://www.tensorflow.org/lite/tutorials/model_maker_image_classification).
-*   How to use Android Studio to import the TensorFlow Lite model to integrate the custom model in an Android app using CameraX.
-*   How to use GPU on your phone to accelerate your model.
+### 2. 相机框架 (CameraX)
+- **生命周期绑定**：使用 `ProcessCameraProvider` 将相机取景、预览与推理分析绑定至生命周期。
+- **异步处理**：利用 `ImageAnalysis` 提取帧数据，确保 UI 线程的流畅度。
 
-
-## Pre-requisites
-
-[Android Studio 4.1 Beta 1 or above](http://developers.android.com/studio/preview)
-
-## Getting Started
-
-Visit the Google codelabs site to follow along the guided steps.
-
-## Support
-
-- Stack Overflow: https://stackoverflow.com/questions/tagged/tensorflow-lite+android-studio
-
-## License
-
- Copyright (C) 2020 The Android Open Source Project
- 
- Licensed under the Apache License, Version 2.0 (the "License");
- you may not use this file except in compliance with the License.
- You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
- 
- Unless required by applicable law or agreed to in writing, software
- distributed under the License is distributed on an "AS IS" BASIS,
- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- See the License for the specific language governing permissions and
- limitations under the License.
