@@ -57,6 +57,7 @@ for (i in 0..MAX_RESULT_DISPLAY-1){
 }
 ```
 ***TODO5. Optional GPU Delegates***
+
 `start/build.gradle`dependency中添加
 ```kotlin
 implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
