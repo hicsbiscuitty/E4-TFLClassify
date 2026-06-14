@@ -6,8 +6,8 @@ git clone https://github.com/hoitab/TFLClassify.git
 ---
 
 **运行初始代码**
-1.启动 Android Studio，选择 Open an Existing Project，并定位到下载的 `TFLClassify/build.gradle`生成整个项目。
-2.第一次编译项目弹出“Gradle Sync”，将下载相应的gradle wrapper
+1. 启动 Android Studio，选择 Open an Existing Project，并定位到下载的 `TFLClassify/build.gradle`生成整个项目。
+2. 第一次编译项目弹出“Gradle Sync”，将下载相应的gradle wrapper
 **添加 TensorFlow Lite**
 1. 右键 `start` 模块
 2. 选择 `New -> Other -> TensorFlow Lite Model`
