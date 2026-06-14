@@ -16,6 +16,7 @@ git clone https://github.com/hoitab/TFLClassify.git
 **完成TODO项重新运行**
 
 ***TODO1. 初始化模型***
+
 定位“start”模块MainActivity.kt文件
 ```kotlin
 private val flowerModel = FlowerModel.newInstance(ctx)
@@ -63,8 +64,18 @@ for (i in 0..MAX_RESULT_DISPLAY-1){
 implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
 ```
 ***TODO6. Optional GPU acceleration***
+
+将原来使用默认配置初始化模型的代码:
 ```kotlin
-val compatList = CompatibilityList()
+private val flowerModel = FlowerModel.newInstance(ctx)
+```
+删除或注释掉，改为使用Lazy Initializatio创建模型，并根据设备是否支持 GPU 自动选择推理方式。
+
+```kotlin
+private val flowerModel: FlowerModel by lazy{
+
+            // TODO 6. Optional GPU acceleration
+            val compatList = CompatibilityList()
 
             val options = if(compatList.isDelegateSupportedOnThisDevice) {
                 Log.d(TAG, "This device is GPU Compatible ")
@@ -73,6 +84,10 @@ val compatList = CompatibilityList()
                 Log.d(TAG, "This device is GPU Incompatible ")
                 Model.Options.Builder().setNumThreads(4).build()
             }
+
+            // Initialize the Flower Model
+            FlowerModel.newInstance(ctx, options)
+        }
 ```
 **运行效果**
 
